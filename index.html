@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SommaCalc — Global Financial & Business Calculators</title>
+  <meta name="description" content="Free global financial calculators: Loan Amortization, Profit Margin & Pricing, Compound Interest Simulator, and 50/30/20 Budget Planner in multiple currencies." />
+  <meta property="og:title" content="SommaCalc — Global Financial & Business Calculators" />
+  <meta property="og:description" content="Instant financial calculations in your local currency. Fast, accurate, and free." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1b2438;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #3b82f6;
+      --border: #263147;
+      --ad-bg: #0f1523;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --ad-bg: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.25s, color 0.25s; }
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.1rem;
+    }
+    .brand span { color: var(--primary); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    /* Visual Language Pills */
+    .lang-pills {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-pill {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+    .lang-pill:hover { color: var(--text); }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    select, button.icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    select:focus { border-color: var(--primary); }
+
+    /* Ad Slots */
+    .ad-slot {
+      background: var(--ad-bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      min-height: 90px;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 18px 0 8px; }
+    .hero h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.4px; }
+    .hero p { color: var(--text-muted); font-size: 0.96rem; max-width: 620px; margin: 0 auto; }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+    }
+    @media (max-width: 680px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Calculator Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
+    .panel-title { font-size: 1.22rem; font-weight: 700; margin-bottom: 4px; }
+    .panel-desc { color: var(--text-muted); font-size: 0.88rem; }
+    .btn-clear {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-clear:hover { border-color: var(--text-muted); color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .currency-badge {
+      position: absolute; left: 12px; font-weight: 700; color: var(--primary); font-size: 0.86rem; pointer-events: none;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    input.has-curr { padding-left: 54px; }
+    input:focus { border-color: var(--primary); }
+
+    /* Results Box */
+    .result-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .res-main-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+    .res-main-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0 14px;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-top: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .res-row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* Visual Ratio Bar */
+    .ratio-wrap { margin: 14px 0 4px; }
+    .ratio-bar {
+      height: 8px;
+      width: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+    .ratio-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .ratio-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .dot-p, .dot-a { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .dot-p { background: var(--primary); }
+    .dot-a { background: var(--accent); }
+
+    .share-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .btn-wa, .btn-copy {
+      flex: 1; padding: 10px; border-radius: 8px; border: none; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-wa { background: #16a34a; color: #ffffff; }
+    .btn-copy { background: var(--border); color: var(--text); }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 28px 16px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-icon">Σ</div>
+        <div>Somma<span>Calc</span></div>
+      </div>
+
+      <div class="controls">
+        <!-- Visual Flag Pills for Quick Language Selection -->
+        <div class="lang-pills" role="group" aria-label="Language">
+          <button class="lang-pill active" data-lang="en">🇺🇸 EN</button>
+          <button class="lang-pill" data-lang="es">🇪🇸 ES</button>
+          <button class="lang-pill" data-lang="pt">🇧🇷 PT</button>
+          <button class="lang-pill" data-lang="de">🇩🇪 DE</button>
+        </div>
+
+        <!-- Formal Currency Selector (No Emojis) -->
+        <select id="currencySelect" aria-label="Currency">
+          <optgroup id="grp-popular" label="Most Used Worldwide">
+            <option value="USD" data-symbol="USD" data-dec="2">USD ($) — US Dollar</option>
+            <option value="EUR" data-symbol="EUR" data-dec="2">EUR (€) — Euro</option>
+            <option value="GBP" data-symbol="GBP" data-dec="2">GBP (£) — British Pound</option>
+            <option value="JPY" data-symbol="JPY" data-dec="0">JPY (¥) — Japanese Yen</option>
+            <option value="CAD" data-symbol="CAD" data-dec="2">CAD ($) — Canadian Dollar</option>
+            <option value="AUD" data-symbol="AUD" data-dec="2">AUD ($) — Australian Dollar</option>
+            <option value="CHF" data-symbol="CHF" data-dec="2">CHF — Swiss Franc</option>
+          </optgroup>
+          <optgroup id="grp-americas" label="Americas">
+            <option value="PYG" data-symbol="PYG" data-dec="0">PYG (₲) — Guaraní Paraguayo</option>
+            <option value="BRL" data-symbol="BRL" data-dec="2">BRL (R$) — Real Brasileiro</option>
+            <option value="MXN" data-symbol="MXN" data-dec="2">MXN ($) — Peso Mexicano</option>
+            <option value="ARS" data-symbol="ARS" data-dec="2">ARS ($) — Peso Argentino</option>
+            <option value="COP" data-symbol="COP" data-dec="0">COP ($) — Peso Colombiano</option>
+            <option value="CLP" data-symbol="CLP" data-dec="0">CLP ($) — Peso Chileno</option>
+            <option value="PEN" data-symbol="PEN" data-dec="2">PEN (S/) — Sol Peruano</option>
+          </optgroup>
+          <optgroup id="grp-europe" label="Europe">
+            <option value="EUR" data-symbol="EUR" data-dec="2">EUR (€) — Euro</option>
+            <option value="GBP" data-symbol="GBP" data-dec="2">GBP (£) — British Pound</option>
+            <option value="SEK" data-symbol="SEK" data-dec="2">SEK (kr) — Swedish Krona</option>
+            <option value="PLN" data-symbol="PLN" data-dec="2">PLN (zł) — Polish Złoty</option>
+          </optgroup>
+          <optgroup id="grp-asia" label="Asia & Oceania">
+            <option value="INR" data-symbol="INR" data-dec="2">INR (₹) — Indian Rupee</option>
+            <option value="CNY" data-symbol="CNY" data-dec="2">CNY (¥) — Chinese Yuan</option>
+            <option value="KRW" data-symbol="KRW" data-dec="0">KRW (₩) — South Korean Won</option>
+            <option value="IDR" data-symbol="IDR" data-dec="0">IDR (Rp) — Indonesian Rupiah</option>
+            <option value="SGD" data-symbol="SGD" data-dec="2">SGD ($) — Singapore Dollar</option>
+          </optgroup>
+          <optgroup id="grp-africa" label="Africa & Middle East">
+            <option value="AED" data-symbol="AED" data-dec="2">AED — UAE Dirham</option>
+            <option value="SAR" data-symbol="SAR" data-dec="2">SAR — Saudi Riyal</option>
+            <option value="ZAR" data-symbol="ZAR" data-dec="2">ZAR (R) — South African Rand</option>
+            <option value="NGN" data-symbol="NGN" data-dec="2">NGN (₦) — Nigerian Naira</option>
+          </optgroup>
+        </select>
+
+        <button class="icon-btn" id="themeToggle" data-i18n="btnTheme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Global Financial & Business Calculators</h1>
+      <p data-i18n="heroSub">Instant, accurate financial projections in your local currency. Free and without registration.</p>
+    </section>
+
+    <!-- AD SLOT 1: TOP BANNER -->
+    <div class="ad-slot" id="ad-top">
+      <!-- PASTE YOUR TOP AD SCRIPT HERE -->
+      <span>Advertisement Space — Top Banner (Responsive)</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="loan" data-i18n="tabLoan">Loan & Amortization</button>
+      <button class="tab-btn" data-tab="margin" data-i18n="tabMargin">Pricing & Margin</button>
+      <button class="tab-btn" data-tab="compound" data-i18n="tabCompound">Compound Interest</button>
+      <button class="tab-btn" data-tab="budget" data-i18n="tabBudget">50/30/20 Budget</button>
+    </div>
+
+    <div class="card">
+      <!-- 1. LOAN CALCULATOR -->
+      <div class="calc-panel active" id="panel-loan">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="loanTitle">Loan & Monthly Payment Calculator</h2>
+            <p class="panel-desc" data-i18n="loanDesc">Calculate your exact monthly installment and total interest over the loan term.</p>
+          </div>
+          <button class="btn-clear" onclick="clearInputs(['loanAmt','loanRate','loanMonths'])" data-i18n="btnClear">Clear</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label data-i18n="loanAmount">Loan Principal</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="loanAmt" value="10,000" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="loanRate">Annual Interest Rate (%)</label>
+              <input type="number" class="live-calc" id="loanRate" value="12" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label data-i18n="loanMonths">Term (Months)</label>
+              <input type="number" class="live-calc" id="loanMonths" value="24" min="1" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="res-main-label" data-i18n="resMonthly">Monthly Payment</div>
+              <div class="res-main-val" id="loanMonthlyRes">USD 0.00</div>
+              <div class="res-row"><span data-i18n="resTotalPay">Total Repayment</span><span id="loanTotalRes">USD 0.00</span></div>
+              <div class="res-row"><span data-i18n="resTotalInt">Total Interest</span><span id="loanIntRes">USD 0.00</span></div>
+
+              <div class="ratio-wrap">
+                <div class="ratio-bar"><div class="ratio-fill" id="loanBarFill" style="width: 85%;"></div></div>
+                <div class="ratio-legend">
+                  <span><i class="dot-p"></i><span data-i18n="legPrincipal">Principal</span> (<span id="loanPctP">85%</span>)</span>
+                  <span><i class="dot-a"></i><span data-i18n="legInterest">Interest</span> (<span id="loanPctI">15%</span>)</span>
+                </div>
+              </div>
+            </div>
+            <div class="share-actions">
+              <button class="btn-wa" onclick="shareWA('loan')" data-i18n="btnWA">Share via WhatsApp</button>
+              <button class="btn-copy" onclick="copyRes('loan')" data-i18n="btnCopy">Copy Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PROFIT & PRICING CALCULATOR -->
+      <div class="calc-panel" id="panel-margin">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="marginTitle">Selling Price & Profit Margin Calculator</h2>
+            <p class="panel-desc" data-i18n="marginDesc">Determine the optimal retail price based on unit costs and target profit margin.</p>
+          </div>
+          <button class="btn-clear" onclick="clearInputs(['costAmt','extraAmt','marginPct'])" data-i18n="btnClear">Clear</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label data-i18n="prodCost">Unit Cost</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="costAmt" value="50" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="extraCost">Additional Expenses (Shipping, Packaging, Ads)</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="extraAmt" value="10" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="desiredMargin">Target Profit Margin (%)</label>
+              <input type="number" class="live-calc" id="marginPct" value="35" min="1" max="99" step="0.1" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="res-main-label" data-i18n="resSellPrice">Recommended Selling Price</div>
+              <div class="res-main-val" id="sellPriceRes">USD 0.00</div>
+              <div class="res-row"><span data-i18n="resNetProfit">Net Profit per Unit</span><span id="netProfitRes">USD 0.00</span></div>
+              <div class="res-row"><span data-i18n="resMarkup">Markup on Cost</span><span id="markupRes">0.0%</span></div>
+            </div>
+            <div class="share-actions">
+              <button class="btn-wa" onclick="shareWA('margin')" data-i18n="btnWA">Share via WhatsApp</button>
+              <button class="btn-copy" onclick="copyRes('margin')" data-i18n="btnCopy">Copy Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. COMPOUND INTEREST CALCULATOR -->
+      <div class="calc-panel" id="panel-compound">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="compTitle">Compound Interest & Savings Simulator</h2>
+            <p class="panel-desc" data-i18n="compDesc">Project long-term capital growth with recurring monthly contributions.</p>
+          </div>
+          <button class="btn-clear" onclick="clearInputs(['initAmt','monthAdd','compRate','compYears'])" data-i18n="btnClear">Clear</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label data-i18n="initDeposit">Initial Capital</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="initAmt" value="1,000" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="monthlyContrib">Monthly Contribution</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="monthAdd" value="200" />
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="compRate">Annual Return Rate (%)</label>
+              <input type="number" class="live-calc" id="compRate" value="8" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label data-i18n="compYears">Investment Horizon (Years)</label>
+              <input type="number" class="live-calc" id="compYears" value="10" min="1" max="60" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="res-main-label" data-i18n="resFutureVal">Projected Future Balance</div>
+              <div class="res-main-val" id="compFutureRes">USD 0.00</div>
+              <div class="res-row"><span data-i18n="resTotalContrib">Total Principal Contributed</span><span id="compPrincipalRes">USD 0.00</span></div>
+              <div class="res-row"><span data-i18n="resInterestEarned">Total Interest Accrued</span><span id="compEarnedRes">USD 0.00</span></div>
+
+              <div class="ratio-wrap">
+                <div class="ratio-bar"><div class="ratio-fill" id="compBarFill" style="width: 70%;"></div></div>
+                <div class="ratio-legend">
+                  <span><i class="dot-p"></i><span data-i18n="legDeposits">Deposits</span> (<span id="compPctD">70%</span>)</span>
+                  <span><i class="dot-a"></i><span data-i18n="legInterest">Interest</span> (<span id="compPctI">30%</span>)</span>
+                </div>
+              </div>
+            </div>
+            <div class="share-actions">
+              <button class="btn-wa" onclick="shareWA('compound')" data-i18n="btnWA">Share via WhatsApp</button>
+              <button class="btn-copy" onclick="copyRes('compound')" data-i18n="btnCopy">Copy Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 50/30/20 BUDGET CALCULATOR -->
+      <div class="calc-panel" id="panel-budget">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="budTitle">50/30/20 Monthly Budget Allocation</h2>
+            <p class="panel-desc" data-i18n="budDesc">Structure your monthly net income across Needs, Lifestyle, and Savings.</p>
+          </div>
+          <button class="btn-clear" onclick="clearInputs(['incomeAmt'])" data-i18n="btnClear">Clear</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label data-i18n="netIncome">Monthly Net Income</label>
+              <div class="input-wrap">
+                <span class="currency-badge curr-sym">USD</span>
+                <input type="text" inputmode="decimal" class="has-curr money-input" id="incomeAmt" value="2,500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="res-main-label" data-i18n="resSavings20">20% Savings & Debt Reduction</div>
+              <div class="res-main-val" id="budSaveRes">USD 0.00</div>
+              <div class="res-row"><span data-i18n="resNeeds50">50% Essential Expenses</span><span id="budNeedsRes">USD 0.00</span></div>
+              <div class="res-row"><span data-i18n="resWants30">30% Discretionary & Lifestyle</span><span id="budWantsRes">USD 0.00</span></div>
+            </div>
+            <div class="share-actions">
+              <button class="btn-wa" onclick="shareWA('budget')" data-i18n="btnWA">Share via WhatsApp</button>
+              <button class="btn-copy" onclick="copyRes('budget')" data-i18n="btnCopy">Copy Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD SLOT 2: BOTTOM RECTANGLE -->
+    <div class="ad-slot" id="ad-bottom">
+      <!-- PASTE YOUR BOTTOM AD SCRIPT HERE -->
+      <span>Advertisement Space — Bottom Banner (Responsive)</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>SommaCalc</strong> — <span data-i18n="footerNote">Global Financial Tools. Figures are estimates for informational and planning purposes.</span></p>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        heroTitle: "Global Financial & Business Calculators",
+        heroSub: "Instant, accurate financial projections in your local currency. Free and without registration.",
+        grpPopular: "Most Used Worldwide",
+        grpAmericas: "Americas",
+        grpEurope: "Europe",
+        grpAsia: "Asia & Oceania",
+        grpAfrica: "Africa & Middle East",
+        tabLoan: "Loan & Amortization",
+        tabMargin: "Pricing & Margin",
+        tabCompound: "Compound Interest",
+        tabBudget: "50/30/20 Budget",
+        loanTitle: "Loan & Monthly Payment Calculator",
+        loanDesc: "Calculate your exact monthly installment and total interest over the loan term.",
+        loanAmount: "Loan Principal",
+        loanRate: "Annual Interest Rate (%)",
+        loanMonths: "Term (Months)",
+        resMonthly: "Monthly Payment",
+        resTotalPay: "Total Repayment",
+        resTotalInt: "Total Interest",
+        legPrincipal: "Principal",
+        legInterest: "Interest",
+        legDeposits: "Deposits",
+        marginTitle: "Selling Price & Profit Margin Calculator",
+        marginDesc: "Determine the optimal retail price based on unit costs and target profit margin.",
+        prodCost: "Unit Cost",
+        extraCost: "Additional Expenses (Shipping, Packaging, Ads)",
+        desiredMargin: "Target Profit Margin (%)",
+        resSellPrice: "Recommended Selling Price",
+        resNetProfit: "Net Profit per Unit",
+        resMarkup: "Markup on Cost",
+        compTitle: "Compound Interest & Savings Simulator",
+        compDesc: "Project long-term capital growth with recurring monthly contributions.",
+        initDeposit: "Initial Capital",
+        monthlyContrib: "Monthly Contribution",
+        compRate: "Annual Return Rate (%)",
+        compYears: "Investment Horizon (Years)",
+        resFutureVal: "Projected Future Balance",
+        resTotalContrib: "Total Principal Contributed",
+        resInterestEarned: "Total Interest Accrued",
+        budTitle: "50/30/20 Monthly Budget Allocation",
+        budDesc: "Structure your monthly net income across Needs, Lifestyle, and Savings.",
+        netIncome: "Monthly Net Income",
+        resSavings20: "20% Savings & Debt Reduction",
+        resNeeds50: "50% Essential Expenses",
+        resWants30: "30% Discretionary & Lifestyle",
+        btnClear: "Clear",
+        btnWA: "Share via WhatsApp",
+        btnCopy: "Copy Result",
+        btnThemeLight: "Light Mode",
+        btnThemeDark: "Dark Mode",
+        copied: "Copied to clipboard.",
+        footerNote: "Global Financial Tools. Figures are estimates for informational and planning purposes."
+      },
+      es: {
+        heroTitle: "Calculadoras Financieras y de Negocios",
+        heroSub: "Proyecciones financieras instantáneas y precisas en su moneda local. Gratuito y sin registro.",
+        grpPopular: "Más utilizadas en el mundo",
+        grpAmericas: "América",
+        grpEurope: "Europa",
+        grpAsia: "Asia y Oceanía",
+        grpAfrica: "África y Medio Oriente",
+        tabLoan: "Préstamos y Cuotas",
+        tabMargin: "Precio y Margen",
+        tabCompound: "Interés Compuesto",
+        tabBudget: "Presupuesto 50/30/20",
+        loanTitle: "Calculadora de Préstamos y Amortización",
+        loanDesc: "Calcule su cuota mensual exacta y el total de intereses a lo largo del plazo.",
+        loanAmount: "Capital del Préstamo",
+        loanRate: "Tasa de Interés Anual (%)",
+        loanMonths: "Plazo (Meses)",
+        resMonthly: "Cuota Mensual",
+        resTotalPay: "Pago Total",
+        resTotalInt: "Intereses Totales",
+        legPrincipal: "Capital",
+        legInterest: "Intereses",
+        legDeposits: "Aportes",
+        marginTitle: "Calculadora de Precio de Venta y Margen",
+        marginDesc: "Determine el precio de venta óptimo según los costos unitarios y el margen objetivo.",
+        prodCost: "Costo Unitario",
+        extraCost: "Gastos Adicionales (Envío, Empaque, Publicidad)",
+        desiredMargin: "Margen de Ganancia Objetivo (%)",
+        resSellPrice: "Precio de Venta Recomendado",
+        resNetProfit: "Ganancia Neta por Unidad",
+        resMarkup: "Porcentaje sobre Costo",
+        compTitle: "Simulador de Interés Compuesto y Ahorro",
+        compDesc: "Proyecte el crecimiento de su capital a largo plazo con aportes mensuales.",
+        initDeposit: "Capital Inicial",
+        monthlyContrib: "Aporte Mensual",
+        compRate: "Rendimiento Anual (%)",
+        compYears: "Horizonte de Inversión (Años)",
+        resFutureVal: "Saldo Final Proyectado",
+        resTotalContrib: "Capital Total Aportado",
+        resInterestEarned: "Intereses Generados",
+        budTitle: "Distribución de Presupuesto 50/30/20",
+        budDesc: "Estructure su ingreso mensual neto en Necesidades, Estilo de Vida y Ahorro.",
+        netIncome: "Ingreso Mensual Neto",
+        resSavings20: "20% Ahorro e Inversión",
+        resNeeds50: "50% Gastos Esenciales",
+        resWants30: "30% Estilo de Vida",
+        btnClear: "Limpiar",
+        btnWA: "Compartir por WhatsApp",
+        btnCopy: "Copiar Resultado",
+        btnThemeLight: "Modo Claro",
+        btnThemeDark: "Modo Oscuro",
+        copied: "Copiado al portapapeles.",
+        footerNote: "Herramientas Financieras Globales. Las cifras son estimaciones con fines informativos."
+      },
+      pt: {
+        heroTitle: "Calculadoras Financeiras e de Negócios",
+        heroSub: "Projeções financeiras instantâneas e precisas na sua moeda local. Gratuito e sem cadastro.",
+        grpPopular: "Mais usadas no mundo",
+        grpAmericas: "Américas",
+        grpEurope: "Europa",
+        grpAsia: "Ásia e Oceania",
+        grpAfrica: "África e Oriente Médio",
+        tabLoan: "Empréstimos",
+        tabMargin: "Preço e Margem",
+        tabCompound: "Juros Compostos",
+        tabBudget: "Orçamento 50/30/20",
+        loanTitle: "Calculadora de Empréstimos e Amortização",
+        loanDesc: "Calcule sua parcela mensal exata e o total de juros ao longo do prazo.",
+        loanAmount: "Valor do Empréstimo",
+        loanRate: "Taxa de Juros Anual (%)",
+        loanMonths: "Prazo (Meses)",
+        resMonthly: "Parcela Mensal",
+        resTotalPay: "Pagamento Total",
+        resTotalInt: "Total de Juros",
+        legPrincipal: "Capital",
+        legInterest: "Juros",
+        legDeposits: "Aportes",
+        marginTitle: "Calculadora de Preço de Venda e Margem",
+        marginDesc: "Determine o preço de venda ideal com base nos custos unitários e margem desejada.",
+        prodCost: "Custo Unitário",
+        extraCost: "Despesas Adicionais (Frete, Embalagem, Anúncios)",
+        desiredMargin: "Margem de Lucro Desejada (%)",
+        resSellPrice: "Preço de Venda Recomendado",
+        resNetProfit: "Lucro Líquido por Unidade",
+        resMarkup: "Markup sobre Custo",
+        compTitle: "Simulador de Juros Compostos e Poupança",
+        compDesc: "Projete o crescimento de capital a longo prazo com aportes mensais.",
+        initDeposit: "Capital Inicial",
+        monthlyContrib: "Aporte Mensal",
+        compRate: "Rendimento Anual (%)",
+        compYears: "Horizonte de Investimento (Anos)",
+        resFutureVal: "Saldo Final Projetado",
+        resTotalContrib: "Total Investido",
+        resInterestEarned: "Juros Acumulados",
+        budTitle: "Alocação de Orçamento 50/30/20",
+        budDesc: "Estruture sua renda líquida mensal em Necessidades, Estilo de Vida e Poupança.",
+        netIncome: "Renda Mensal Líquida",
+        resSavings20: "20% Poupança e Investimentos",
+        resNeeds50: "50% Despesas Essenciais",
+        resWants30: "30% Estilo de Vida",
+        btnClear: "Limpar",
+        btnWA: "Compartilhar no WhatsApp",
+        btnCopy: "Copiar Resultado",
+        btnThemeLight: "Modo Claro",
+        btnThemeDark: "Modo Escuro",
+        copied: "Copiado para a área de transferência.",
+        footerNote: "Ferramentas Financeiras Globais. Valores estimados para fins de planejamento."
+      },
+      de: {
+        heroTitle: "Finanz- & Business-Rechner",
+        heroSub: "Sofortige, präzise Finanzprojektionen in Ihrer Landeswährung. Kostenlos und ohne Registrierung.",
+        grpPopular: "Weltweit meistgenutzt",
+        grpAmericas: "Amerika",
+        grpEurope: "Europa",
+        grpAsia: "Asien & Ozeanien",
+        grpAfrica: "Afrika & Naher Osten",
+        tabLoan: "Kreditrechner",
+        tabMargin: "Preis & Marge",
+        tabCompound: "Zinseszins",
+        tabBudget: "50/30/20 Budget",
+        loanTitle: "Kredit- & Tilgungsrechner",
+        loanDesc: "Berechnen Sie Ihre exakte Monatsrate und die Gesamtzinsen über die Laufzeit.",
+        loanAmount: "Kreditbetrag",
+        loanRate: "Jährlicher Zinssatz (%)",
+        loanMonths: "Laufzeit (Monate)",
+        resMonthly: "Monatliche Rate",
+        resTotalPay: "Gesamtrückzahlung",
+        resTotalInt: "Zinsen Gesamt",
+        legPrincipal: "Tilgung",
+        legInterest: "Zinsen",
+        legDeposits: "Einzahlungen",
+        marginTitle: "Verkaufspreis- & Gewinnmargen-Rechner",
+        marginDesc: "Ermitteln Sie den optimalen Verkaufspreis auf Basis von Stückkosten und Zielmarge.",
+        prodCost: "Stückkosten",
+        extraCost: "Zusatzkosten (Versand, Verpackung, Werbung)",
+        desiredMargin: "Ziel-Gewinnmarge (%)",
+        resSellPrice: "Empfohlener Verkaufspreis",
+        resNetProfit: "Reingewinn pro Einheit",
+        resMarkup: "Aufschlag auf Kosten",
+        compTitle: "Zinseszins- & Sparrechner",
+        compDesc: "Projizieren Sie langfristiges Kapitalwachstum mit monatlichen Sparraten.",
+        initDeposit: "Startkapital",
+        monthlyContrib: "Monatliche Sparrate",
+        compRate: "Jährliche Rendite (%)",
+        compYears: "Anlagehorizont (Jahre)",
+        resFutureVal: "Prognostiziertes Endkapital",
+        resTotalContrib: "Eingezahltes Kapital",
+        resInterestEarned: "Erhaltene Zinsen",
+        budTitle: "50/30/20 Monatsbudget-Aufteilung",
+        budDesc: "Strukturieren Sie Ihr monatliches Nettoeinkommen in Fixkosten, Freizeit und Sparen.",
+        netIncome: "Monatliches Nettoeinkommen",
+        resSavings20: "20% Sparen & Investieren",
+        resNeeds50: "50% Grundbedürfnisse",
+        resWants30: "30% Freizeit & Lebensstil",
+        btnClear: "Löschen",
+        btnWA: "Per WhatsApp teilen",
+        btnCopy: "Ergebnis kopieren",
+        btnThemeLight: "Heller Modus",
+        btnThemeDark: "Dunkler Modus",
+        copied: "In die Zwischenablage kopiert.",
+        footerNote: "Globale Finanzrechner. Alle Angaben sind unverbindliche Schätzungen."
+      }
+    };
+
+    let currentLang = 'en';
+    const currencySelect = document.getElementById('currencySelect');
+
+    function getNumberLocale() {
+      return currentLang === 'en' ? 'en-US' : 'es-ES';
+    }
+
+    function getSeparators() {
+      const thousandSep = currentLang === 'en' ? ',' : '.';
+      const decimalSep = currentLang === 'en' ? '.' : ',';
+      return { thousandSep, decimalSep };
+    }
+
+    // Parse formatted input string back to pure float
+    function parseMoneyInput(id) {
+      const raw = document.getElementById(id).value || '';
+      const { thousandSep, decimalSep } = getSeparators();
+      const cleaned = raw.split(thousandSep).join('').replace(decimalSep, '.').replace(/[^0-9.-]/g, '');
+      return parseFloat(cleaned) || 0;
+    }
+
+    // Format input field as the user types
+    function formatInputLive(input) {
+      const opt = currencySelect.options[currencySelect.selectedIndex];
+      const maxDec = parseInt(opt.getAttribute('data-dec'), 10);
+      const { thousandSep, decimalSep } = getSeparators();
+
+      let val = input.value;
+      // Allow only digits and separators
+      const regex = new RegExp(`[^0-9${decimalSep === '.' ? '\\.' : ','}]`, 'g');
+      val = val.replace(regex, '');
+
+      const parts = val.split(decimalSep);
+      let intPart = parts[0].replace(/^0+(?=\d)/, '');
+      intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousandSep);
+
+      if (maxDec > 0 && parts.length > 1) {
+        const decPart = parts[1].slice(0, maxDec);
+        input.value = `${intPart || '0'}${decimalSep}${decPart}`;
+      } else {
+        input.value = intPart;
+      }
+    }
+
+    function reformatAllInputs() {
+      document.querySelectorAll('.money-input').forEach(inp => {
+        // Normalize existing number across language switches
+        const raw = inp.value.replace(/[^0-9.,]/g, '');
+        if (!raw) return;
+        // Convert existing string to float regardless of previous separator
+        const lastComma = raw.lastIndexOf(',');
+        const lastDot = raw.lastIndexOf('.');
+        let numVal = 0;
+        if (lastComma > lastDot && raw.length - lastComma <= 3) {
+          numVal = parseFloat(raw.replace(/\./g, '').replace(',', '.')) || 0;
+        } else if (lastDot > lastComma && raw.length - lastDot <= 3) {
+          numVal = parseFloat(raw.replace(/,/g, '')) || 0;
+        } else {
+          numVal = parseFloat(raw.replace(/[.,]/g, '')) || 0;
+        }
+
+        const opt = currencySelect.options[currencySelect.selectedIndex];
+        const dec = parseInt(opt.getAttribute('data-dec'), 10);
+        inp.value = numVal.toLocaleString(getNumberLocale(), {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: dec
+        });
+      });
+    }
+
+    function formatMoney(amount) {
+      const opt = currencySelect.options[currencySelect.selectedIndex];
+      const sym = opt.getAttribute('data-symbol');
+      const dec = parseInt(opt.getAttribute('data-dec'), 10);
+      const val = isFinite(amount) ? Number(amount) : 0;
+      const formatted = val.toLocaleString(getNumberLocale(), {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+      return `${sym} ${formatted}`;
+    }
+
+    function updateCurrencyBadges() {
+      const opt = currencySelect.options[currencySelect.selectedIndex];
+      const sym = opt.getAttribute('data-symbol');
+      document.querySelectorAll('.curr-sym').forEach(el => el.textContent = sym);
+      reformatAllInputs();
+      recalcAll();
+    }
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const dict = i18n[currentLang];
+      document.getElementById('themeToggle').textContent = isDark ? dict.btnThemeLight : dict.btnThemeDark;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = i18n[lang] ? lang : 'en';
+      document.querySelectorAll('.lang-pill').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-lang') === currentLang);
+      });
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('grp-popular').label = dict.grpPopular;
+      document.getElementById('grp-americas').label = dict.grpAmericas;
+      document.getElementById('grp-europe').label = dict.grpEurope;
+      document.getElementById('grp-asia').label = dict.grpAsia;
+      document.getElementById('grp-africa').label = dict.grpAfrica;
+      updateThemeLabel();
+      reformatAllInputs();
+      recalcAll();
+    }
+
+    function clearInputs(ids) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      recalcAll();
+    }
+
+    function calcLoan() {
+      const P = parseMoneyInput('loanAmt');
+      const annualRate = parseFloat(document.getElementById('loanRate').value) || 0;
+      const n = parseInt(document.getElementById('loanMonths').value, 10) || 1;
+      const r = (annualRate / 100) / 12;
+
+      let monthly = 0;
+      if (r === 0) {
+        monthly = P / n;
+      } else {
+        monthly = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      }
+      const total = monthly * n;
+      const interest = Math.max(0, total - P);
+
+      document.getElementById('loanMonthlyRes').textContent = formatMoney(monthly);
+      document.getElementById('loanTotalRes').textContent = formatMoney(total);
+      document.getElementById('loanIntRes').textContent = formatMoney(interest);
+
+      const pPct = total > 0 ? Math.round((P / total) * 100) : 100;
+      const iPct = 100 - pPct;
+      document.getElementById('loanBarFill').style.width = pPct + '%';
+      document.getElementById('loanPctP').textContent = pPct + '%';
+      document.getElementById('loanPctI').textContent = iPct + '%';
+    }
+
+    function calcMargin() {
+      const cost = parseMoneyInput('costAmt');
+      const extra = parseMoneyInput('extraAmt');
+      let margin = parseFloat(document.getElementById('marginPct').value) || 0;
+      if (margin >= 100) margin = 99;
+
+      const totalCost = cost + extra;
+      const sellPrice = totalCost / (1 - (margin / 100));
+      const profit = sellPrice - totalCost;
+      const markup = totalCost > 0 ? (profit / totalCost) * 100 : 0;
+
+      document.getElementById('sellPriceRes').textContent = formatMoney(sellPrice);
+      document.getElementById('netProfitRes').textContent = formatMoney(profit);
+      document.getElementById('markupRes').textContent = markup.toFixed(1) + '%';
+    }
+
+    function calcCompound() {
+      const P = parseMoneyInput('initAmt');
+      const PMT = parseMoneyInput('monthAdd');
+      const r = (parseFloat(document.getElementById('compRate').value) || 0) / 100;
+      const t = parseFloat(document.getElementById('compYears').value) || 0;
+      const n = 12;
+
+      const futurePrincipal = P * Math.pow(1 + r / n, n * t);
+      const futureSeries = r === 0 ? PMT * n * t : PMT * ((Math.pow(1 + r / n, n * t) - 1) / (r / n));
+      const futureTotal = futurePrincipal + futureSeries;
+      const totalContributed = P + (PMT * n * t);
+      const interestEarned = Math.max(0, futureTotal - totalContributed);
+
+      document.getElementById('compFutureRes').textContent = formatMoney(futureTotal);
+      document.getElementById('compPrincipalRes').textContent = formatMoney(totalContributed);
+      document.getElementById('compEarnedRes').textContent = formatMoney(interestEarned);
+
+      const dPct = futureTotal > 0 ? Math.round((totalContributed / futureTotal) * 100) : 100;
+      const iPct = 100 - dPct;
+      document.getElementById('compBarFill').style.width = dPct + '%';
+      document.getElementById('compPctD').textContent = dPct + '%';
+      document.getElementById('compPctI').textContent = iPct + '%';
+    }
+
+    function calcBudget() {
+      const income = parseMoneyInput('incomeAmt');
+      document.getElementById('budSaveRes').textContent = formatMoney(income * 0.20);
+      document.getElementById('budNeedsRes').textContent = formatMoney(income * 0.50);
+      document.getElementById('budWantsRes').textContent = formatMoney(income * 0.30);
+    }
+
+    function recalcAll() {
+      calcLoan();
+      calcMargin();
+      calcCompound();
+      calcBudget();
+    }
+
+    function getSummaryText(type) {
+      const d = i18n[currentLang];
+      if (type === 'loan') return `SommaCalc — ${d.loanTitle}\n${d.resMonthly}: ${document.getElementById('loanMonthlyRes').textContent}\n${d.resTotalPay}: ${document.getElementById('loanTotalRes').textContent}`;
+      if (type === 'margin') return `SommaCalc — ${d.marginTitle}\n${d.resSellPrice}: ${document.getElementById('sellPriceRes').textContent}\n${d.resNetProfit}: ${document.getElementById('netProfitRes').textContent}`;
+      if (type === 'compound') return `SommaCalc — ${d.compTitle}\n${d.resFutureVal}: ${document.getElementById('compFutureRes').textContent}\n${d.resInterestEarned}: ${document.getElementById('compEarnedRes').textContent}`;
+      return `SommaCalc — ${d.budTitle}\n${d.resNeeds50}: ${document.getElementById('budNeedsRes').textContent}\n${d.resWants30}: ${document.getElementById('budWantsRes').textContent}\n${d.resSavings20}: ${document.getElementById('budSaveRes').textContent}`;
+    }
+
+    function shareWA(type) {
+      const text = encodeURIComponent(getSummaryText(type) + `\n${window.location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyRes(type) {
+      navigator.clipboard.writeText(getSummaryText(type));
+      alert(i18n[currentLang].copied);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.lang-pill').forEach(pill => {
+      pill.addEventListener('click', () => applyLanguage(pill.getAttribute('data-lang')));
+    });
+
+    document.querySelectorAll('.money-input').forEach(input => {
+      input.addEventListener('input', () => {
+        formatInputLive(input);
+        recalcAll();
+      });
+    });
+
+    document.querySelectorAll('.live-calc').forEach(input => {
+      input.addEventListener('input', recalcAll);
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      updateThemeLabel();
+    });
+
+    currencySelect.addEventListener('change', updateCurrencyBadges);
+
+    const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    applyLanguage(['en', 'es', 'pt', 'de'].includes(browserLang) ? browserLang : 'en');
+    updateCurrencyBadges();
+  </script>
+</body>
+</html>
